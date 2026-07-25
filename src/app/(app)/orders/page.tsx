@@ -40,7 +40,7 @@ export default async function OrdersPage() {
               >
                 <div>
                   <p className="text-sm tracking-wide text-[var(--accent)]">
-                    {o.id}
+                    订单号 {o.id}
                   </p>
                   <p className="mt-1">{d?.name || "设计稿"}</p>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">

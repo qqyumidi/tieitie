@@ -79,13 +79,22 @@ export async function addDesign(
   return design;
 }
 
+function createOrderId() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let suffix = "";
+  for (let i = 0; i < 8; i++) {
+    suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
+  return `TT${suffix}`;
+}
+
 export async function addOrder(
   partial: Omit<Order, "id" | "createdAt" | "updatedAt" | "status" | "review">
 ): Promise<Order> {
   const store = await readStore();
   const now = new Date().toISOString();
   const order: Order = {
-    id: `ORD-${Date.now().toString(36).toUpperCase()}`,
+    id: createOrderId(),
     ...partial,
     status: "placed",
     createdAt: now,

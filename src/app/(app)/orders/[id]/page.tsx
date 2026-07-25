@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { templates } from "@/lib/seed";
 import type { Asset, Design, Order } from "@/lib/types";
-import { cn, nextStatus, statusFlow, statusLabel } from "@/lib/utils";
+import { cn, statusFlow, statusLabel } from "@/lib/utils";
 
 export default function OrderDetailPage() {
   const params = useParams();
@@ -39,26 +39,6 @@ export default function OrderDetailPage() {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-
-  async function advance() {
-    setLoading(true);
-    setMessage("");
-    try {
-      const res = await fetch("/api/orders", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, action: "advance" }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setMessage(data.error || "操作失败");
-        return;
-      }
-      setOrder(data.order);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function submitReview() {
     setLoading(true);
@@ -98,7 +78,6 @@ export default function OrderDetailPage() {
   }
 
   const template = templates.find((t) => t.id === design?.templateId);
-  const canAdvance = Boolean(nextStatus(order.status));
   const canReview =
     order.status === "delivered" || order.status === "reviewed";
   const leadDays = template?.category === "card" ? "5-7 天" : "3-5 天";
@@ -112,13 +91,16 @@ export default function OrderDetailPage() {
         >
           ← 我的订单
         </Link>
-        <h1 className="mt-3 font-display text-4xl tracking-wide">{order.id}</h1>
+        <p className="mt-3 text-xs tracking-wider text-[var(--text-muted)]">
+          订单号
+        </p>
+        <h1 className="mt-1 font-display text-4xl tracking-wide">{order.id}</h1>
         <p className="mt-2 text-sm text-[var(--text-muted)]">{design?.name}</p>
       </header>
 
       <section className="surface rounded-2xl p-6">
         <p className="mb-5 text-xs tracking-wider text-[var(--text-muted)]">
-          生产进度（Demo 可手动推进）
+          生产进度
         </p>
         <div className="flex flex-wrap gap-2">
           {statusFlow.map((s, i) => {
@@ -143,17 +125,6 @@ export default function OrderDetailPage() {
             );
           })}
         </div>
-
-        {canAdvance && (
-          <button
-            type="button"
-            disabled={loading}
-            onClick={advance}
-            className="btn btn-primary mt-6"
-          >
-            推进到「{statusLabel[nextStatus(order.status)!]}」
-          </button>
-        )}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">

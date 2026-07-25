@@ -37,7 +37,7 @@ const scenes: Array<{
     label: "笔记本场景",
     bg: "/scenes/scene-laptop.png",
     scale: { sticker: "18%", card: "20%" },
-    place: "left-[58%] top-[42%] -translate-x-1/2 -translate-y-1/2",
+    place: "left-[50%] top-[46%] -translate-x-1/2 -translate-y-1/2",
     showMeasure: false,
   },
 ];

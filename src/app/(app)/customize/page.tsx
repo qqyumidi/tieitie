@@ -165,32 +165,59 @@ export default function CustomizePage() {
                   </Link>
                 </p>
               ) : (
-                <div className="grid grid-cols-3 gap-2">
-                  {assets.map((a) => (
-                    <button
-                      key={a.id}
-                      type="button"
-                      onClick={() => setAssetId(a.id)}
-                      className={cn(
-                        "relative aspect-square overflow-hidden rounded-lg border",
-                        assetId === a.id
-                          ? "border-[var(--accent)]"
-                          : "border-[var(--line)]"
-                      )}
-                      title={a.source === "upload" ? "原图" : "AI"}
-                    >
-                      <Image
-                        src={a.url}
-                        alt={a.name}
-                        fill
-                        unoptimized
-                        className="object-cover"
-                      />
-                      <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[9px] text-[var(--text-muted)]">
-                        {a.source === "upload" ? "原图" : "AI"}
-                      </span>
-                    </button>
-                  ))}
+                <div className="grid grid-cols-3 gap-2.5">
+                  {assets.map((a) => {
+                    const selected = assetId === a.id;
+                    return (
+                      <button
+                        key={a.id}
+                        type="button"
+                        onClick={() => setAssetId(a.id)}
+                        className={cn(
+                          "relative aspect-square overflow-hidden rounded-xl transition duration-200",
+                          selected
+                            ? "scale-[1.03] outline outline-[3px] outline-[var(--accent)] outline-offset-2 ring-4 ring-[var(--accent)]/40"
+                            : "opacity-55 outline outline-1 outline-[var(--line)] hover:opacity-85"
+                        )}
+                        title={a.source === "upload" ? "原图" : "AI"}
+                        aria-pressed={selected}
+                      >
+                        <Image
+                          src={a.url}
+                          alt={a.name}
+                          fill
+                          unoptimized
+                          className={cn(
+                            "object-cover transition",
+                            selected ? "brightness-110" : "brightness-75"
+                          )}
+                        />
+                        {!selected && (
+                          <span className="absolute inset-0 bg-black/35" />
+                        )}
+                        <span
+                          className={cn(
+                            "absolute bottom-1 left-1 rounded px-1.5 py-0.5 text-[9px]",
+                            selected
+                              ? "bg-[var(--accent)] text-[#111]"
+                              : "bg-black/60 text-[var(--text-muted)]"
+                          )}
+                        >
+                          {a.source === "upload" ? "原图" : "AI"}
+                        </span>
+                        {selected && (
+                          <>
+                            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(200,169,110,0.55)] to-transparent pt-8 pb-1 text-center text-[10px] font-semibold tracking-wider text-[#111]">
+                              已选中
+                            </span>
+                            <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-[#111] shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+                              ✓
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </label>

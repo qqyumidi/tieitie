@@ -9,6 +9,13 @@ import type { Asset, Design } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_QTY = 50;
+const QTY_STEP = 10;
+
+function snapQty(value: number) {
+  const n = Number.isFinite(value) ? value : DEFAULT_QTY;
+  const snapped = Math.round(n / QTY_STEP) * QTY_STEP;
+  return Math.max(DEFAULT_QTY, snapped);
+}
 
 export default function OrderPage() {
   const router = useRouter();
@@ -160,18 +167,16 @@ export default function OrderPage() {
 
             <label className="mt-5 block">
               <span className="mb-2 block text-xs tracking-wider text-[var(--text-muted)]">
-                数量（起订 {DEFAULT_QTY}）
+                数量（起订 {DEFAULT_QTY}，按 {QTY_STEP} 递增）
               </span>
               <input
                 className="field"
                 type="number"
                 min={DEFAULT_QTY}
+                step={QTY_STEP}
                 value={quantity}
-                onChange={(e) =>
-                  setQuantity(
-                    Math.max(DEFAULT_QTY, Number(e.target.value) || DEFAULT_QTY)
-                  )
-                }
+                onChange={(e) => setQuantity(snapQty(Number(e.target.value)))}
+                onBlur={(e) => setQuantity(snapQty(Number(e.target.value)))}
               />
             </label>
 
