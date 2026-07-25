@@ -6,6 +6,7 @@ import Link from "next/link";
 import { templates } from "@/lib/seed";
 import type { Asset, Design } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/EmptyState";
 import { SceneShowcase } from "@/components/SceneShowcase";
 
 export default function CustomizePage() {
@@ -158,12 +159,12 @@ export default function CustomizePage() {
                 </p>
               )}
               {assets.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">
-                  暂无素材，可在上方直接上传原图，或前往{" "}
-                  <Link href="/create" className="text-[var(--accent)]">
-                    准备素材
-                  </Link>
-                </p>
+                <EmptyState
+                  title="还没有素材"
+                  description="可在上方直接上传原图，或先去准备素材。"
+                  actionHref="/create"
+                  actionLabel="去准备素材"
+                />
               ) : (
                 <div className="grid grid-cols-3 gap-2.5">
                   {assets.map((a) => {
@@ -290,7 +291,10 @@ export default function CustomizePage() {
       <section id="designs">
         <h2 className="mb-4 font-display text-2xl">已保存设计</h2>
         {designs.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">暂无设计稿</p>
+          <EmptyState
+            title="还没有设计稿"
+            description="选好模板与素材后保存，设计稿会出现在这里。"
+          />
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {designs.map((d) => {

@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { BRAND } from "@/lib/seed";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { href: "/studio", label: "首页" },
   { href: "/create", label: "准备素材" },
   { href: "/customize", label: "模板定制" },
-  { href: "/order", label: "确认下单" },
   { href: "/orders", label: "我的订单" },
-  { href: "/gallery", label: "展厅" },
+  { href: "/gallery", label: "资质" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -24,15 +24,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(9,9,11,0.72)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-          <Link href="/studio" className="group flex items-baseline gap-3">
+          <Link href="/studio" className="group flex min-w-0 items-baseline gap-3">
             <span className="font-display text-2xl tracking-[0.04em] text-[var(--text)] transition group-hover:text-[var(--accent)]">
-              贴贴
+              {BRAND.name}
             </span>
-            <span className="hidden text-xs tracking-[0.18em] text-[var(--text-muted)] sm:inline">
-              周边定制
+            <span className="hidden min-w-0 flex-col sm:flex">
+              <span className="text-xs tracking-[0.18em] text-[var(--text-muted)]">
+                {BRAND.category}
+              </span>
+              <span className="mt-0.5 truncate text-[11px] tracking-wider text-[var(--accent)]/90">
+                {BRAND.slogan}
+              </span>
             </span>
           </Link>
 
@@ -84,7 +89,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>
+
+      <footer className="border-t border-[var(--line)]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-display text-xl tracking-wide">{BRAND.name}</p>
+            <p className="mt-1 text-xs tracking-wider text-[var(--accent)]">
+              {BRAND.slogan}
+            </p>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">
+            {BRAND.category} · 贴纸与卡片 · Demo
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

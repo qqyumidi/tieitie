@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { BRAND } from "@/lib/seed";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -44,12 +45,15 @@ export default function LoginPage() {
       <div className="fade-in relative w-full max-w-md">
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs tracking-[0.35em] text-[var(--accent)]">
-            周边定制平台
+            {BRAND.category}
           </p>
           <h1 className="font-display text-5xl tracking-wide text-[var(--text)]">
-            贴贴
+            {BRAND.name}
           </h1>
-          <p className="mt-4 text-sm text-[var(--text-muted)]">
+          <p className="mt-4 font-display text-lg tracking-wide text-[var(--accent)]">
+            {BRAND.slogan}
+          </p>
+          <p className="mt-2 text-sm text-[var(--text-muted)]">
             贴纸与卡片 · 从创意到印刷
           </p>
         </div>

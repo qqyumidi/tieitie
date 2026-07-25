@@ -37,6 +37,8 @@ export default function OrderDetailPage() {
 
   useEffect(() => {
     load();
+    const timer = setInterval(load, 5000);
+    return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -101,6 +103,7 @@ export default function OrderDetailPage() {
       <section className="surface rounded-2xl p-6">
         <p className="mb-5 text-xs tracking-wider text-[var(--text-muted)]">
           生产进度
+          <span className="ml-2 text-[var(--accent)]/80">自动更新中</span>
         </p>
         <div className="flex flex-wrap gap-2">
           {statusFlow.map((s, i) => {

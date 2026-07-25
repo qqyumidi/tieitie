@@ -2,6 +2,7 @@ import Link from "next/link";
 import { readStore } from "@/lib/store";
 import { templates } from "@/lib/seed";
 import { statusLabel } from "@/lib/utils";
+import { EmptyState } from "@/components/EmptyState";
 
 export default async function OrdersPage() {
   const store = await readStore();
@@ -21,12 +22,12 @@ export default async function OrdersPage() {
       </header>
 
       {store.orders.length === 0 ? (
-        <div className="surface rounded-2xl p-10 text-center">
-          <p className="text-[var(--text-muted)]">暂无订单</p>
-          <Link href="/order" className="btn btn-primary mt-5">
-            去下单
-          </Link>
-        </div>
+        <EmptyState
+          title="还没有订单"
+          description="选好设计稿与数量后提交，订单会出现在这里，状态会自动更新。"
+          actionHref="/order"
+          actionLabel="去下单"
+        />
       ) : (
         <div className="space-y-3">
           {store.orders.map((o) => {
@@ -36,7 +37,7 @@ export default async function OrdersPage() {
               <Link
                 key={o.id}
                 href={`/orders/${o.id}`}
-                className="surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 transition hover:border-[var(--accent)]"
+                className="surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
               >
                 <div>
                   <p className="text-sm tracking-wide text-[var(--accent)]">

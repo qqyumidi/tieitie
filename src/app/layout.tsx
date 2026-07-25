@@ -15,8 +15,9 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "贴贴 · 周边定制印刷",
-  description: "贴贴——连接创作者与优质印刷的周边定制平台 Demo",
+  title: "贴贴 · 按你所需，生成专属创意",
+  description:
+    "贴贴——周边定制平台。按你所需，生成专属创意，贴纸与卡片从灵感到印刷一站完成。",
 };
 
 export default function RootLayout({

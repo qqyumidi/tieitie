@@ -6,6 +6,13 @@ export const DEMO_USER = {
   displayName: "创作者 Demo",
 };
 
+/** Brand copy */
+export const BRAND = {
+  name: "贴贴",
+  category: "周边定制",
+  slogan: "按你所需，生成专属创意",
+};
+
 export const manufacturers: Manufacturer[] = [
   {
     id: "mfr-inkforge",

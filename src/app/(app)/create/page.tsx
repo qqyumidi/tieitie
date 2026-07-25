@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Asset } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/EmptyState";
 
 type Mode = "upload" | "ai";
 
@@ -291,7 +292,10 @@ export default function CreatePage() {
       <section id="assets">
         <h2 className="mb-4 font-display text-2xl">我的素材</h2>
         {assets.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">暂无素材</p>
+          <EmptyState
+            title="还没有素材"
+            description="上传原图，或用 AI 优化 / 生图，素材会出现在这里。"
+          />
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {assets.map((a) => (

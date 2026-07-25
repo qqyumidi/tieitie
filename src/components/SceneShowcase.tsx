@@ -29,7 +29,7 @@ const scenes: Array<{
     label: "手机背板",
     bg: "/scenes/scene-phone.png",
     scale: { sticker: "28%", card: "32%" },
-    place: "left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2",
+    place: "left-[50%] top-[52%] -translate-x-1/2 -translate-y-1/2",
     showMeasure: false,
   },
   {

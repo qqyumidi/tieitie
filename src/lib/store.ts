@@ -1,11 +1,19 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
-import type { Asset, Design, Order, StoreData } from "./types";
+import type { Asset, Design, Order, OrderStatus, StoreData } from "./types";
+import { nextStatus } from "./utils";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+
+/** Demo: auto-advance every N ms after createdAt */
+const PROGRESS_STEPS: Array<{ afterMs: number; status: OrderStatus }> = [
+  { afterMs: 12_000, status: "producing" },
+  { afterMs: 28_000, status: "shipping" },
+  { afterMs: 48_000, status: "delivered" },
+];
 
 const emptyStore = (): StoreData => ({
   assets: [],
@@ -18,7 +26,7 @@ async function ensureDirs() {
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
 }
 
-export async function readStore(): Promise<StoreData> {
+async function loadStoreRaw(): Promise<StoreData> {
   await ensureDirs();
   try {
     const raw = await fs.readFile(STORE_PATH, "utf-8");
@@ -28,6 +36,45 @@ export async function readStore(): Promise<StoreData> {
     await writeStore(store);
     return store;
   }
+}
+
+function desiredStatusByAge(order: Order, now: number): OrderStatus {
+  if (order.status === "reviewed") return "reviewed";
+  const age = now - new Date(order.createdAt).getTime();
+  let desired: OrderStatus = "placed";
+  for (const step of PROGRESS_STEPS) {
+    if (age >= step.afterMs) desired = step.status;
+  }
+  return desired;
+}
+
+function statusRank(status: OrderStatus) {
+  const order = ["placed", "producing", "shipping", "delivered", "reviewed"];
+  return order.indexOf(status);
+}
+
+/** Silently advance demo orders based on elapsed time (never past delivered without review). */
+function syncDemoProgress(store: StoreData): boolean {
+  const now = Date.now();
+  let changed = false;
+  for (const order of store.orders) {
+    if (order.status === "reviewed") continue;
+    const desired = desiredStatusByAge(order, now);
+    if (statusRank(desired) > statusRank(order.status)) {
+      order.status = desired;
+      order.updatedAt = new Date(now).toISOString();
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+export async function readStore(): Promise<StoreData> {
+  const store = await loadStoreRaw();
+  if (syncDemoProgress(store)) {
+    await writeStore(store);
+  }
+  return store;
 }
 
 export async function writeStore(store: StoreData) {
@@ -121,4 +168,4 @@ export async function updateOrder(
   return store.orders[idx];
 }
 
-export { UPLOAD_DIR };
+export { UPLOAD_DIR, nextStatus };

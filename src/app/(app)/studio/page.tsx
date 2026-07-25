@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { readStore } from "@/lib/store";
 import { templates } from "@/lib/seed";
+import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 
 export default async function StudioPage() {
   const store = await readStore();
@@ -33,30 +35,36 @@ export default async function StudioPage() {
   ];
 
   return (
-    <div className="fade-in space-y-12">
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--line)] px-8 py-14 sm:px-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,110,0.12),transparent_45%)]" />
+    <div className="fade-in space-y-14">
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--line)] px-8 py-16 sm:min-h-[420px] sm:px-12 sm:py-20">
+        <Image
+          src="/cases/case-nebula.png"
+          alt=""
+          fill
+          unoptimized
+          priority
+          className="object-cover object-center opacity-45"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(9,9,11,0.92)] via-[rgba(9,9,11,0.72)] to-[rgba(9,9,11,0.35)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,110,0.12),transparent_48%)]" />
         <div className="relative max-w-2xl">
-          <p className="mb-4 text-xs tracking-[0.3em] text-[var(--accent)]">
-            开始定制
-          </p>
-          <h1 className="font-display text-4xl leading-tight tracking-wide sm:text-5xl">
-            为你的创意
+          <h1 className="font-display text-4xl leading-[1.15] tracking-wide sm:text-5xl">
+            按你所需
             <br />
-            定制可落地的周边
+            生成专属创意
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--text-muted)]">
-            从上传素材到模板排版，再到一键下单——生产匹配由平台完成，你只需专注创意。
+            上传素材、选择模板、确认下单——按需定制贴纸与卡片，生产匹配由平台完成。
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/create" className="btn btn-primary">
-              上传素材
+              开始定制
             </Link>
-            <Link href="/order" className="btn btn-ghost">
-              去下单
+            <Link href="/customize" className="btn btn-ghost">
+              选择模板
             </Link>
             <Link href="/gallery" className="btn btn-ghost">
-              逛展厅
+              平台资质
             </Link>
           </div>
         </div>
@@ -75,7 +83,7 @@ export default async function StudioPage() {
           <Link
             key={item.label}
             href={item.href}
-            className="surface group rounded-2xl px-5 py-6 transition hover:border-[var(--accent)]"
+            className="surface group rounded-2xl px-5 py-6 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
           >
             <p className="text-xs tracking-wider text-[var(--text-muted)]">
               {item.label}
@@ -90,19 +98,32 @@ export default async function StudioPage() {
         ))}
       </section>
 
+      <CaseStudiesSection
+        eyebrow="作品落地"
+        title="经典案例"
+        description="看看别人如何把创意做成贴纸与卡片——再开始属于你的专属定制。"
+      />
+
       <section>
-        <h2 className="mb-5 font-display text-2xl tracking-wide">演示路径</h2>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl tracking-wide">开始路径</h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              四步走完从素材到下单的完整流程。
+            </p>
+          </div>
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
           {steps.map((s) => (
             <Link
               key={s.href}
               href={s.href}
-              className="surface group rounded-2xl p-6 transition hover:border-[var(--accent)]"
+              className="surface group rounded-2xl p-6 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
             >
               <p className="text-xs tracking-[0.25em] text-[var(--accent)]">
                 {s.step}
               </p>
-              <h3 className="mt-2 text-lg group-hover:text-[var(--accent)]">
+              <h3 className="mt-2 text-lg transition group-hover:text-[var(--accent)]">
                 {s.title}
               </h3>
               <p className="mt-2 text-sm text-[var(--text-muted)]">{s.desc}</p>
@@ -112,21 +133,41 @@ export default async function StudioPage() {
       </section>
 
       <section>
-        <h2 className="mb-4 font-display text-2xl tracking-wide">模板预览</h2>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-2xl tracking-wide">可选模板</h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              贴纸与卡片，点击即可进入定制。
+            </p>
+          </div>
+          <Link
+            href="/customize"
+            className="text-xs tracking-wider text-[var(--accent)] hover:underline"
+          >
+            全部模板 →
+          </Link>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {templates.map((t) => (
-            <div
+            <Link
               key={t.id}
-              className="rounded-2xl border border-[var(--line)] p-4"
+              href="/customize"
+              className="group rounded-2xl border border-[var(--line)] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
               style={{ background: t.bg }}
             >
-              <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
+              <p className="text-xs tracking-wider text-[var(--text-muted)]">
                 {t.category === "sticker" ? "贴纸" : "卡片"} · {t.size}
               </p>
-              <p className="mt-2" style={{ color: t.accent }}>
+              <p
+                className="mt-3 text-base transition group-hover:brightness-110"
+                style={{ color: t.accent }}
+              >
                 {t.name}
               </p>
-            </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                {t.description}
+              </p>
+            </Link>
           ))}
         </div>
       </section>
