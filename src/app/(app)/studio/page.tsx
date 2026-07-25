@@ -35,28 +35,29 @@ export default async function StudioPage() {
   ];
 
   return (
-    <div className="fade-in space-y-14">
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--line)] px-8 py-16 sm:min-h-[420px] sm:px-12 sm:py-20">
+    <div className="fade-in space-y-16">
+      <section className="page-hero px-8 py-16 sm:min-h-[440px] sm:px-12 sm:py-20">
         <Image
           src="/cases/case-nebula.png"
           alt=""
           fill
           unoptimized
           priority
-          className="object-cover object-center opacity-45"
+          className="object-cover object-[70%_center] opacity-[0.38]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(9,9,11,0.92)] via-[rgba(9,9,11,0.72)] to-[rgba(9,9,11,0.35)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,169,110,0.12),transparent_48%)]" />
-        <div className="relative max-w-2xl">
-          <h1 className="font-display text-4xl leading-[1.15] tracking-wide sm:text-5xl">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(10,9,8,0.96)] via-[rgba(10,9,8,0.78)] to-[rgba(10,9,8,0.28)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(212,180,131,0.14),transparent_45%)]" />
+        <div className="relative max-w-xl">
+          <div className="mb-6 h-px w-12 bg-[var(--accent)]" />
+          <h1 className="font-display text-[2.75rem] leading-[1.12] tracking-[0.06em] sm:text-5xl">
             按你所需
             <br />
             生成专属创意
           </h1>
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--text-muted)]">
+          <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-[var(--text-muted)]">
             上传素材、选择模板、确认下单——按需定制贴纸与卡片，生产匹配由平台完成。
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/create" className="btn btn-primary">
               开始定制
             </Link>
@@ -70,7 +71,7 @@ export default async function StudioPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="fade-in-delay-1 grid gap-3 sm:grid-cols-3">
         {[
           { label: "素材", value: store.assets.length, href: "/create#assets" },
           {
@@ -83,66 +84,70 @@ export default async function StudioPage() {
           <Link
             key={item.label}
             href={item.href}
-            className="surface group rounded-2xl px-5 py-6 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+            className="surface group rounded-[var(--radius-md)] px-6 py-7 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
           >
-            <p className="text-xs tracking-wider text-[var(--text-muted)]">
+            <p className="text-[11px] tracking-[0.22em] text-[var(--text-muted)]">
               {item.label}
             </p>
-            <p className="mt-2 font-display text-4xl text-[var(--accent)] transition group-hover:brightness-110">
+            <p className="mt-3 font-display text-4xl tracking-wide text-[var(--accent)] transition duration-300 group-hover:brightness-110">
               {item.value}
             </p>
-            <p className="mt-3 text-[11px] tracking-wider text-[var(--text-muted)] opacity-0 transition group-hover:opacity-100">
+            <p className="mt-4 text-[11px] tracking-[0.14em] text-[var(--text-muted)] opacity-0 transition duration-300 group-hover:opacity-100">
               点击查看 →
             </p>
           </Link>
         ))}
       </section>
 
-      <CaseStudiesSection
-        eyebrow="作品落地"
-        title="经典案例"
-        description="看看别人如何把创意做成贴纸与卡片——再开始属于你的专属定制。"
-      />
+      <div className="fade-in-delay-2">
+        <CaseStudiesSection
+          eyebrow="作品落地"
+          title="经典案例"
+          description="看看别人如何把创意做成贴纸与卡片——再开始属于你的专属定制。"
+        />
+      </div>
 
       <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-2xl tracking-wide">开始路径</h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              四步走完从素材到下单的完整流程。
-            </p>
-          </div>
+        <div className="mb-7">
+          <p className="eyebrow mb-3">流程</p>
+          <h2 className="font-display text-3xl tracking-[0.06em]">开始路径</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            四步走完从素材到下单的完整流程。
+          </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           {steps.map((s) => (
             <Link
               key={s.href}
               href={s.href}
-              className="surface group rounded-2xl p-6 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              className="surface group rounded-[var(--radius-md)] p-6 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
             >
-              <p className="text-xs tracking-[0.25em] text-[var(--accent)]">
+              <p className="font-display text-sm tracking-[0.28em] text-[var(--accent)]">
                 {s.step}
               </p>
-              <h3 className="mt-2 text-lg transition group-hover:text-[var(--accent)]">
+              <h3 className="mt-3 text-lg tracking-wide transition duration-300 group-hover:text-[var(--accent)]">
                 {s.title}
               </h3>
-              <p className="mt-2 text-sm text-[var(--text-muted)]">{s.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                {s.desc}
+              </p>
             </Link>
           ))}
         </div>
       </section>
 
       <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl tracking-wide">可选模板</h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
+            <p className="eyebrow mb-3">模板</p>
+            <h2 className="font-display text-3xl tracking-[0.06em]">可选模板</h2>
+            <p className="mt-3 text-sm text-[var(--text-muted)]">
               贴纸与卡片，点击即可进入定制。
             </p>
           </div>
           <Link
             href="/customize"
-            className="text-xs tracking-wider text-[var(--accent)] hover:underline"
+            className="text-[11px] tracking-[0.16em] text-[var(--accent)] transition hover:opacity-80"
           >
             全部模板 →
           </Link>
@@ -152,14 +157,14 @@ export default async function StudioPage() {
             <Link
               key={t.id}
               href="/customize"
-              className="group rounded-2xl border border-[var(--line)] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              className="group rounded-[var(--radius-md)] border border-[var(--line)] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[rgba(212,180,131,0.35)] hover:shadow-[var(--shadow-lift)]"
               style={{ background: t.bg }}
             >
-              <p className="text-xs tracking-wider text-[var(--text-muted)]">
+              <p className="text-[11px] tracking-[0.16em] text-[var(--text-muted)]">
                 {t.category === "sticker" ? "贴纸" : "卡片"} · {t.size}
               </p>
               <p
-                className="mt-3 text-base transition group-hover:brightness-110"
+                className="mt-4 text-base tracking-wide transition duration-300 group-hover:brightness-110"
                 style={{ color: t.accent }}
               >
                 {t.name}

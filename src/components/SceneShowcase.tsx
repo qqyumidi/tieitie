@@ -72,7 +72,7 @@ export function SceneShowcase({
             将当前设计放到真实比例场景中预览，含尺寸参照，便于确认实物大小。
           </p>
         </div>
-        <div className="rounded-full border border-[var(--line-strong)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
+        <div className="rounded-[var(--radius-sm)] border border-[var(--line-strong)] px-3 py-1.5 text-xs tracking-wider text-[var(--text-muted)]">
           {template.name} · {template.size}
           <span className="mx-2 text-[var(--line-strong)]">|</span>
           {template.sizeIn.toFixed(2)} in · {template.sizeMm} mm

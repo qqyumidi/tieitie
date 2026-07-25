@@ -11,26 +11,22 @@ export function CaseStudiesSection({
   description?: string;
 }) {
   return (
-    <section className="space-y-5">
+    <section className="space-y-7">
       <div>
-        {eyebrow && (
-          <p className="mb-2 text-xs tracking-[0.3em] text-[var(--accent)]">
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="font-display text-2xl tracking-wide sm:text-3xl">
+        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+        <h2 className="font-display text-3xl tracking-[0.06em] sm:text-[2rem]">
           {title}
         </h2>
-        <p className="mt-2 max-w-xl text-sm text-[var(--text-muted)]">
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
           {description}
         </p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         {caseStudies.map((c) => (
           <article
             key={c.id}
-            className="surface group overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+            className="surface group overflow-hidden rounded-[var(--radius-md)] hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
               <Image
@@ -38,11 +34,11 @@ export function CaseStudiesSection({
                 alt={c.title}
                 fill
                 unoptimized
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
               <span
-                className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/45 px-3 py-1 text-[11px] backdrop-blur"
+                className="absolute left-4 top-4 border border-white/10 bg-black/50 px-2.5 py-1 text-[10px] tracking-[0.14em] backdrop-blur-md"
                 style={{ color: c.accent }}
               >
                 {c.category}
@@ -50,23 +46,20 @@ export function CaseStudiesSection({
             </div>
             <div className="space-y-3 p-5">
               <div>
-                <h3 className="text-base tracking-wide">{c.title}</h3>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <h3 className="text-[0.95rem] tracking-wide">{c.title}</h3>
+                <p className="mt-1.5 text-[11px] tracking-wider text-[var(--text-muted)]">
                   {c.client}
                 </p>
               </div>
               <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                 {c.summary}
               </p>
-              <p className="text-sm" style={{ color: c.accent }}>
+              <p className="text-sm tracking-wide" style={{ color: c.accent }}>
                 {c.result}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {c.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-[var(--line)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]"
-                  >
+                  <span key={t} className="chip">
                     {t}
                   </span>
                 ))}

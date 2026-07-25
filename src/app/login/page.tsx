@@ -36,31 +36,41 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-6">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[rgba(200,169,110,0.08)] blur-3xl" />
-        <div className="absolute bottom-10 right-0 h-80 w-80 rounded-full bg-[rgba(140,160,180,0.06)] blur-3xl" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-32 top-16 h-[28rem] w-[28rem] rounded-full bg-[rgba(212,180,131,0.07)] blur-[100px]" />
+        <div className="absolute -right-20 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[rgba(100,120,140,0.06)] blur-[90px]" />
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
       </div>
 
-      <div className="fade-in relative w-full max-w-md">
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-xs tracking-[0.35em] text-[var(--accent)]">
-            {BRAND.category}
-          </p>
-          <h1 className="font-display text-5xl tracking-wide text-[var(--text)]">
+      <div className="fade-in relative w-full max-w-[420px]">
+        <div className="mb-12 text-center">
+          <p className="eyebrow mb-4">{BRAND.category}</p>
+          <h1 className="font-display text-6xl tracking-[0.08em] text-[var(--text)]">
             {BRAND.name}
           </h1>
-          <p className="mt-4 font-display text-lg tracking-wide text-[var(--accent)]">
+          <div className="mx-auto mt-6 h-px w-16 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent" />
+          <p className="mt-6 font-display text-xl tracking-[0.1em] text-[var(--accent)]">
             {BRAND.slogan}
           </p>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
+          <p className="mt-3 text-sm tracking-wide text-[var(--text-muted)]">
             贴纸与卡片 · 从创意到印刷
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="surface rounded-2xl p-8">
+        <form
+          onSubmit={onSubmit}
+          className="surface rounded-[var(--radius-lg)] p-8 sm:p-9"
+        >
           <label className="mb-5 block">
-            <span className="mb-2 block text-xs tracking-wider text-[var(--text-muted)]">
+            <span className="mb-2.5 block text-[11px] tracking-[0.18em] text-[var(--text-muted)]">
               账号
             </span>
             <input
@@ -71,7 +81,7 @@ export default function LoginPage() {
             />
           </label>
           <label className="mb-6 block">
-            <span className="mb-2 block text-xs tracking-wider text-[var(--text-muted)]">
+            <span className="mb-2.5 block text-[11px] tracking-[0.18em] text-[var(--text-muted)]">
               密码
             </span>
             <input
@@ -86,7 +96,7 @@ export default function LoginPage() {
           {error ? (
             <p className="mb-4 text-sm text-[var(--danger)]">{error}</p>
           ) : (
-            <p className="mb-4 text-xs text-[var(--text-muted)]">
+            <p className="mb-4 text-[11px] tracking-wider text-[var(--text-muted)]">
               演示账号已预填：demo / demo123
             </p>
           )}

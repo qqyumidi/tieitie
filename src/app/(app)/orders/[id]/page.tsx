@@ -113,7 +113,7 @@ export default function OrderDetailPage() {
               <div key={s} className="flex items-center gap-2">
                 <span
                   className={cn(
-                    "rounded-full px-3 py-1 text-xs",
+                    "rounded-[var(--radius-sm)] px-3 py-1 text-[11px] tracking-wider",
                     active
                       ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                       : "border border-[var(--line)] text-[var(--text-muted)]"

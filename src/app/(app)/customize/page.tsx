@@ -19,6 +19,7 @@ export default function CustomizePage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
+  const [lastSavedId, setLastSavedId] = useState<string | null>(null);
 
   const template = useMemo(
     () => templates.find((t) => t.id === templateId)!,
@@ -88,7 +89,8 @@ export default function CustomizePage() {
         setMessage(data.error || "保存失败");
         return;
       }
-      setMessage("设计已保存，可前往确认下单");
+      setLastSavedId(data.design?.id || null);
+      setMessage("设计已保存");
       await refresh();
     } catch {
       setMessage("保存失败");
@@ -100,11 +102,9 @@ export default function CustomizePage() {
   return (
     <div className="fade-in space-y-10">
       <header>
-        <p className="text-xs tracking-[0.3em] text-[var(--accent)]">
-          定制
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-wide">模板定制</h1>
-        <p className="mt-3 max-w-xl text-sm text-[var(--text-muted)]">
+        <p className="eyebrow">定制</p>
+        <h1 className="mt-3 font-display text-4xl tracking-[0.06em]">模板定制</h1>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
           选择贴纸或卡片模板，替换主视觉与标题文字。可直接在此上传原图，并查看真实比例场景展示。
         </p>
       </header>
@@ -146,7 +146,7 @@ export default function CustomizePage() {
                 type="file"
                 accept="image/*"
                 disabled={uploading}
-                className="field mb-3 file:mr-4 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
+                className="field mb-3 file:mr-4 file:rounded-[var(--radius-sm)] file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
                 onChange={(e) => {
                   const f = e.target.files?.[0] || null;
                   onUploadOriginal(f);
@@ -211,7 +211,7 @@ export default function CustomizePage() {
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(200,169,110,0.55)] to-transparent pt-8 pb-1 text-center text-[10px] font-semibold tracking-wider text-[#111]">
                               已选中
                             </span>
-                            <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-[#111] shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+                            <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-[4px] bg-[var(--accent)] text-[10px] font-bold text-[#1a150f] shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
                               ✓
                             </span>
                           </>
@@ -246,26 +246,44 @@ export default function CustomizePage() {
               />
             </label>
 
-            <button
-              type="button"
-              disabled={saving || !assetId}
-              onClick={saveDesign}
-              className="btn btn-primary"
-            >
-              {saving ? "保存中…" : "保存设计"}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={saving || !assetId}
+                onClick={saveDesign}
+                className="btn btn-primary"
+              >
+                {saving ? "保存中…" : "保存设计"}
+              </button>
+              {(lastSavedId || designs.length > 0) && (
+                <Link
+                  href={
+                    lastSavedId
+                      ? `/order?designId=${lastSavedId}`
+                      : "/order"
+                  }
+                  className="btn btn-ghost"
+                >
+                  去确认下单
+                </Link>
+              )}
+            </div>
             {message && (
-              <p className="text-sm text-[var(--text-muted)]">
-                {message}
-                {message.includes("下单") && (
-                  <>
-                    {" · "}
-                    <Link href="/order" className="text-[var(--accent)]">
-                      去下单
-                    </Link>
-                  </>
-                )}
-              </p>
+              <p className="text-sm text-[var(--text-muted)]">{message}</p>
+            )}
+            {lastSavedId && (
+              <div className="surface rounded-[var(--radius-md)] border-[rgba(212,180,131,0.28)] p-4">
+                <p className="text-sm tracking-wide">设计已保存，可以下单了</p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  选择数量后提交，系统会自动匹配生产资源。
+                </p>
+                <Link
+                  href={`/order?designId=${lastSavedId}`}
+                  className="btn btn-primary mt-4"
+                >
+                  去确认下单
+                </Link>
+              </div>
             )}
           </div>
         </div>
@@ -289,7 +307,19 @@ export default function CustomizePage() {
       />
 
       <section id="designs">
-        <h2 className="mb-4 font-display text-2xl">已保存设计</h2>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow mb-2">设计稿</p>
+            <h2 className="font-display text-2xl tracking-[0.06em]">
+              已保存设计
+            </h2>
+          </div>
+          {designs.length > 0 && (
+            <Link href="/order" className="btn btn-primary">
+              去确认下单
+            </Link>
+          )}
+        </div>
         {designs.length === 0 ? (
           <EmptyState
             title="还没有设计稿"
@@ -301,7 +331,10 @@ export default function CustomizePage() {
               const t = templates.find((x) => x.id === d.templateId);
               const a = assets.find((x) => x.id === d.assetId);
               return (
-                <div key={d.id} className="surface flex gap-4 rounded-xl p-4">
+                <div
+                  key={d.id}
+                  className="surface flex items-center gap-4 rounded-[var(--radius-md)] p-4"
+                >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-black/40">
                     {a && (
                       <Image
@@ -313,11 +346,17 @@ export default function CustomizePage() {
                       />
                     )}
                   </div>
-                  <div>
-                    <p className="text-sm">{d.name}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm tracking-wide">{d.name}</p>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">
                       {t?.name} · {d.title || "—"}
                     </p>
+                    <Link
+                      href={`/order?designId=${d.id}`}
+                      className="mt-3 inline-flex text-[11px] tracking-[0.14em] text-[var(--accent)] transition hover:opacity-80"
+                    >
+                      下单此稿 →
+                    </Link>
                   </div>
                 </div>
               );

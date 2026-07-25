@@ -111,11 +111,9 @@ export default function CreatePage() {
   return (
     <div className="fade-in space-y-10">
       <header>
-        <p className="text-xs tracking-[0.3em] text-[var(--accent)]">
-          素材
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-wide">准备素材</h1>
-        <p className="mt-3 max-w-xl text-sm text-[var(--text-muted)]">
+        <p className="eyebrow">素材</p>
+        <h1 className="mt-3 font-display text-4xl tracking-[0.06em]">准备素材</h1>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
           大多数情况直接上传原图即可下单；需要时再使用 AI 优化或文生图，两者互不强制。
         </p>
       </header>
@@ -125,10 +123,10 @@ export default function CreatePage() {
           type="button"
           onClick={() => switchMode("upload")}
           className={cn(
-            "rounded-full px-4 py-2 text-sm transition",
+            "rounded-[var(--radius-sm)] px-4 py-2 text-sm tracking-wide transition",
             mode === "upload"
-              ? "bg-[var(--accent)] text-[#111]"
-              : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:text-[var(--text)]"
+              ? "bg-[var(--accent)] text-[#1a150f]"
+              : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:border-[rgba(212,180,131,0.35)] hover:text-[var(--text)]"
           )}
         >
           原图素材
@@ -137,10 +135,10 @@ export default function CreatePage() {
           type="button"
           onClick={() => switchMode("ai")}
           className={cn(
-            "rounded-full px-4 py-2 text-sm transition",
+            "rounded-[var(--radius-sm)] px-4 py-2 text-sm tracking-wide transition",
             mode === "ai"
-              ? "bg-[var(--accent)] text-[#111]"
-              : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:text-[var(--text)]"
+              ? "bg-[var(--accent)] text-[#1a150f]"
+              : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:border-[rgba(212,180,131,0.35)] hover:text-[var(--text)]"
           )}
         >
           AI优化素材
@@ -167,7 +165,7 @@ export default function CreatePage() {
               <input
                 type="file"
                 accept="image/*"
-                className="field file:mr-4 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
+                className="field file:mr-4 file:rounded-[var(--radius-sm)] file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
                 onChange={(e) => onFileChange(e.target.files?.[0] || null)}
               />
             </label>
@@ -228,7 +226,7 @@ export default function CreatePage() {
               <input
                 type="file"
                 accept="image/*"
-                className="field file:mr-4 file:rounded-full file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
+                className="field file:mr-4 file:rounded-[var(--radius-sm)] file:border-0 file:bg-[var(--accent-soft)] file:px-3 file:py-1 file:text-[var(--accent)]"
                 onChange={(e) => onFileChange(e.target.files?.[0] || null)}
               />
             </label>

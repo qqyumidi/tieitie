@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { templates } from "@/lib/seed";
 import type { Asset, Design } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -18,10 +18,26 @@ function snapQty(value: number) {
 }
 
 export default function OrderPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="fade-in py-16 text-sm text-[var(--text-muted)]">
+          加载下单页…
+        </div>
+      }
+    >
+      <OrderPageInner />
+    </Suspense>
+  );
+}
+
+function OrderPageInner() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const prefDesignId = searchParams.get("designId") || "";
   const [designs, setDesigns] = useState<Design[]>([]);
   const [assets, setAssets] = useState<Asset[]>([]);
-  const [designId, setDesignId] = useState("");
+  const [designId, setDesignId] = useState(prefDesignId);
   const [quantity, setQuantity] = useState(DEFAULT_QTY);
   const [note, setNote] = useState("");
   const [loading, setLoading] = useState(false);
@@ -35,11 +51,16 @@ export default function OrderPage() {
     (async () => {
       const res = await fetch("/api/store");
       const data = await res.json();
-      setDesigns(data.designs || []);
+      const list = (data.designs || []) as Design[];
+      setDesigns(list);
       setAssets(data.assets || []);
-      if (data.designs?.[0]) setDesignId(data.designs[0].id);
+      const preferred =
+        (prefDesignId && list.find((d) => d.id === prefDesignId)?.id) ||
+        list[0]?.id ||
+        "";
+      setDesignId(preferred);
     })();
-  }, []);
+  }, [prefDesignId]);
 
   async function placeOrder() {
     if (!designId) {
@@ -74,11 +95,9 @@ export default function OrderPage() {
   return (
     <div className="fade-in space-y-10">
       <header>
-        <p className="text-xs tracking-[0.3em] text-[var(--accent)]">
-          下单
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-wide">确认下单</h1>
-        <p className="mt-3 max-w-xl text-sm text-[var(--text-muted)]">
+        <p className="eyebrow">下单</p>
+        <h1 className="mt-3 font-display text-4xl tracking-[0.06em]">确认下单</h1>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
           选择设计稿并确认数量即可下单。生产资源由系统自动匹配，无需手动选厂。
         </p>
       </header>
