@@ -32,7 +32,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               贴贴
             </span>
             <span className="hidden text-xs tracking-[0.18em] text-[var(--text-muted)] sm:inline">
-              IP 周边定制
+              周边定制
             </span>
           </Link>
 

@@ -15,8 +15,8 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "贴贴 · IP 周边定制印刷",
-  description: "贴贴——连接创作者与优质印刷的 IP 周边定制平台 Demo",
+  title: "贴贴 · 周边定制印刷",
+  description: "贴贴——连接创作者与优质印刷的周边定制平台 Demo",
 };
 
 export default function RootLayout({

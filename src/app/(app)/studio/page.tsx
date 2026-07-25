@@ -41,7 +41,7 @@ export default async function StudioPage() {
             开始定制
           </p>
           <h1 className="font-display text-4xl leading-tight tracking-wide sm:text-5xl">
-            为你的 IP
+            为你的创意
             <br />
             定制可落地的周边
           </h1>

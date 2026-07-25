@@ -93,9 +93,11 @@ export default function CreatePage() {
       }
       setLatest(data.asset);
       setMessage(
-        data.mode === "ai"
-          ? "AI 生成完成"
-          : data.detail || "演示模式已生成素材"
+        data.mode === "codex"
+          ? "已通过本地 Codex 生成"
+          : data.mode === "gemini"
+            ? "已通过 Gemini 生成"
+            : data.detail || "演示模式已生成素材"
       );
       await refresh();
     } catch {
@@ -128,7 +130,7 @@ export default function CreatePage() {
               : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:text-[var(--text)]"
           )}
         >
-          上传原图
+          原图素材
         </button>
         <button
           type="button"
@@ -140,7 +142,7 @@ export default function CreatePage() {
               : "border border-[var(--line-strong)] text-[var(--text-muted)] hover:text-[var(--text)]"
           )}
         >
-          AI 优化（可选）
+          AI优化素材
         </button>
       </div>
 
@@ -151,7 +153,7 @@ export default function CreatePage() {
             className="surface space-y-5 rounded-2xl p-6"
           >
             <div>
-              <h2 className="font-display text-xl">上传原图</h2>
+              <h2 className="font-display text-xl">原图素材</h2>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
                 图片将按原样保存，不做 AI 处理，可直接进入模板定制与下单。
               </p>
@@ -198,11 +200,11 @@ export default function CreatePage() {
             className="surface space-y-5 rounded-2xl p-6"
           >
             <div>
-              <h2 className="font-display text-xl">AI 优化 / 生图</h2>
+              <h2 className="font-display text-xl">AI优化素材</h2>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
-                可选能力：对已有图做风格优化，或仅用提示词生成新图。未配置{" "}
-                <code className="text-[var(--accent)]">GEMINI_API_KEY</code>{" "}
-                时走演示回退。
+                可选能力：对已有图做风格优化，或仅用提示词生成新图。优先走本地{" "}
+                <code className="text-[var(--accent)]">Codex</code>
+                （ChatGPT 登录）；不可用时再回退 Gemini / 演示图。
               </p>
             </div>
 

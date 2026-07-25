@@ -25,6 +25,10 @@ export interface Template {
   category: ProductCategory;
   shape: "circle" | "diecut" | "portrait" | "square";
   size: string;
+  /** Primary dimension for scene scale labels */
+  sizeMm: number;
+  sizeIn: number;
+  sizeHint: string;
   description: string;
   bg: string;
   accent: string;

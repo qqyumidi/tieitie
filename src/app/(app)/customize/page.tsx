@@ -6,6 +6,7 @@ import Link from "next/link";
 import { templates } from "@/lib/seed";
 import type { Asset, Design } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SceneShowcase } from "@/components/SceneShowcase";
 
 export default function CustomizePage() {
   const [assets, setAssets] = useState<Asset[]>([]);
@@ -103,7 +104,7 @@ export default function CustomizePage() {
         </p>
         <h1 className="mt-2 font-display text-4xl tracking-wide">模板定制</h1>
         <p className="mt-3 max-w-xl text-sm text-[var(--text-muted)]">
-          选择贴纸或卡片模板，替换主视觉与标题文字。可直接在此上传原图，无需经过 AI。
+          选择贴纸或卡片模板，替换主视觉与标题文字。可直接在此上传原图，并查看真实比例场景展示。
         </p>
       </header>
 
@@ -252,6 +253,12 @@ export default function CustomizePage() {
           />
         </div>
       </div>
+
+      <SceneShowcase
+        template={template}
+        assetUrl={asset?.url}
+        title={title}
+      />
 
       <section id="designs">
         <h2 className="mb-4 font-display text-2xl">已保存设计</h2>

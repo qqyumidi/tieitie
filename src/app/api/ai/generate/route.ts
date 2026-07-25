@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { generateImage } from "@/lib/ai";
 import { addAsset, saveUploadedFile } from "@/lib/store";
 
-export const maxDuration = 120;
+export const maxDuration = 180;
 
 export async function POST(req: Request) {
   const form = await req.formData();

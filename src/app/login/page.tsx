@@ -44,7 +44,7 @@ export default function LoginPage() {
       <div className="fade-in relative w-full max-w-md">
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs tracking-[0.35em] text-[var(--accent)]">
-            IP 周边定制平台
+            周边定制平台
           </p>
           <h1 className="font-display text-5xl tracking-wide text-[var(--text)]">
             贴贴
