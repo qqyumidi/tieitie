@@ -34,7 +34,7 @@ codex login
 uv tool install git+https://github.com/jdmnk/codex-imagegen-cli
 ```
 
-回退顺序：Codex ChatGPT 通道 → `OPENAI_API_KEY` + Codex `image_gen.py` → `GEMINI_API_KEY` → 演示图。
+回退顺序：Codex ChatGPT 通道 → `OPENAI_API_KEY` + Codex `image_gen.py` → 演示图。
 
 首次生图可能需要 1–2 分钟。
 

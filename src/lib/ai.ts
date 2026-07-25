@@ -11,13 +11,6 @@ const CODEX_IMAGE_GEN_PY = path.join(
   "skills/.system/imagegen/scripts/image_gen.py"
 );
 
-const NANO_BANANA_SCRIPT =
-  process.env.NANO_BANANA_SCRIPT ||
-  path.join(
-    process.env.HOME || "",
-    ".cursor/skills/nano-banana-pro/scripts/generate_image.py"
-  );
-
 /** Prefer ChatGPT-auth Codex image CLI (no OPENAI_API_KEY needed). */
 const CODEX_IMAGEGEN_BIN =
   process.env.CODEX_IMAGEGEN_BIN ||
@@ -218,53 +211,12 @@ async function viaCodexApiScript(options: {
   };
 }
 
-/** Path 3: Gemini Nano Banana (optional) */
-async function viaGemini(options: {
-  prompt: string;
-  inputImagePath?: string;
-  outRel: string;
-}): Promise<{ ok: true } | { ok: false; detail: string }> {
-  if (!process.env.GEMINI_API_KEY) {
-    return { ok: false, detail: "未设置 GEMINI_API_KEY" };
-  }
-  if (!(await fileExists(NANO_BANANA_SCRIPT))) {
-    return { ok: false, detail: "未找到 Nano Banana 脚本" };
-  }
-
-  const args = [
-    "run",
-    NANO_BANANA_SCRIPT,
-    "--prompt",
-    options.prompt,
-    "--filename",
-    options.outRel,
-    "--resolution",
-    "1K",
-  ];
-  if (options.inputImagePath) {
-    args.push("--input-image", options.inputImagePath);
-  }
-
-  const result = await run("uv", args, process.cwd());
-  const outAbs = path.join(process.cwd(), options.outRel);
-  if (result.code === 0 && (await fileExists(outAbs))) {
-    return { ok: true };
-  }
-  return {
-    ok: false,
-    detail:
-      result.stderr.trim() ||
-      result.stdout.trim() ||
-      "Gemini 生图失败",
-  };
-}
-
 export async function generateImage(options: {
   prompt: string;
   inputImagePath?: string;
 }): Promise<{
   url: string;
-  mode: "codex" | "gemini" | "demo";
+  mode: "codex" | "demo";
   detail?: string;
 }> {
   const { prompt, inputImagePath } = options;
@@ -272,7 +224,6 @@ export async function generateImage(options: {
 
   const filename = `ai-${randomUUID()}.png`;
   const outAbs = path.join(UPLOAD_DIR, filename);
-  const outRel = path.join("public", "uploads", filename);
   const url = `/uploads/${filename}`;
 
   // 1) Local Codex via ChatGPT auth (preferred)
@@ -295,25 +246,14 @@ export async function generateImage(options: {
     return { url, mode: "codex", detail: "已通过 Codex image_gen.py 生成" };
   }
 
-  // 3) Gemini fallback
-  const gemini = await viaGemini({
-    prompt,
-    inputImagePath,
-    outRel,
-  });
-  if (gemini.ok) {
-    return { url, mode: "gemini", detail: "Codex 不可用，已回退 Gemini" };
-  }
-
-  // 4) Demo fallback
+  // 3) Demo fallback
   const demo = await demoFallback(prompt, inputImagePath);
   return {
     ...demo,
     detail: [
-      "Codex / Gemini 均不可用，已使用演示回退",
+      "Codex 不可用，已使用演示回退",
       `Codex: ${codexChat.detail}`,
       codexApi.detail !== "未设置 OPENAI_API_KEY" ? `API: ${codexApi.detail}` : null,
-      gemini.detail !== "未设置 GEMINI_API_KEY" ? `Gemini: ${gemini.detail}` : null,
     ]
       .filter(Boolean)
       .join(" · "),

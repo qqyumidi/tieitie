@@ -96,9 +96,7 @@ export default function CreatePage() {
       setMessage(
         data.mode === "codex"
           ? "已通过本地 Codex 生成"
-          : data.mode === "gemini"
-            ? "已通过 Gemini 生成"
-            : data.detail || "演示模式已生成素材"
+          : data.detail || "演示模式已生成素材"
       );
       await refresh();
     } catch {
