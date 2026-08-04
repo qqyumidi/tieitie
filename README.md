@@ -6,7 +6,7 @@
 ## 快速开始
 
 ```bash
-npm install --cache /tmp/npm-cache-tieitie
+npm install --cache /tmp/npm-cache-tietie
 npm run dev
 ```
 

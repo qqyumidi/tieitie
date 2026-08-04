@@ -107,7 +107,7 @@ export const templates: Template[] = [
   },
 ];
 
-export const AUTH_COOKIE = "tieitie_auth";
+export const AUTH_COOKIE = "tietie_auth";
 
 export interface CaseStudy {
   id: string;
